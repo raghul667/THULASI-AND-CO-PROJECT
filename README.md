@@ -1,90 +1,136 @@
-# THULASI AND CO – House Construction Material Management Platform
+# 🏗️ THULASI AND CO
+## House Construction Material Management Platform
 
-## Project Description
+> *Smart Material Procurement, Live Yard Pricing, BOQ Cost Estimation & End-to-End Order Fulfillment for Modern Residential and Civil Construction.*
 
-**THULASI AND CO – House Construction Material Management Platform** (configurable company profile, currently active as *Srii Thulasi Trader's*) is an integrated full-stack MERN (MongoDB, Express.js, React.js, Node.js) web application engineered to digitize house and civil construction material procurement, yard inventory control, supplier coordination, Bill of Quantities (BOQ) cost estimation, order/delivery tracking, tax invoice generation, and AI-guided material recommendations within a unified, role-protected platform.
-
----
-
-## Main Objectives
-
-1. Deliver separate, role-protected **Customer** and **Operations Admin** portals backed by JWT authentication and bcrypt password hashing.
-2. Centralize real-time construction material catalog management (categories, pricing, discounts, scheduled offers, stock thresholds, and atomic stock adjustments).
-3. Provide an integrated **Construction Cost Estimator & BOQ Engine** connected directly to live MongoDB catalog pricing with server-side recalculation and historical snapshots.
-4. Automate end-to-end order lifecycle management—cart checkout, manual/verified payment reconciliation, delivery fleet assignment, single-restock cancellation workflows, partial/full refunds, audit logs, and GST invoices.
-5. Offer an **AI Construction Assistant & Smart Material Recommender** grounded strictly in verified MongoDB catalog items, customer-owned BOQs/orders, and admin-configured construction FAQs, with a built-in fallback mode when no external LLM key is supplied.
-6. Ensure enterprise readiness with input sanitization, security headers, rate limiting, code-split React lazy loading, PDF/Excel exports, and consolidated automated regression tests.
+![MERN Stack](https://img.shields.io/badge/Stack-MongoDB%20%7C%20Express%20%7C%20React%20%7C%20Node.js-263238?style=flat-square)
+![Frontend](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Vite%206%20%2B%20Tailwind%20CSS%203-B58A4A?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-Express%204%20%2B%20Mongoose%208-315B50?style=flat-square)
+![Security](https://img.shields.io/badge/Auth-JWT%20%2B%20bcrypt%20%2B%20RBAC-263238?style=flat-square)
+![Testing](https://img.shields.io/badge/Integration%20Tests-7%2F7%20Suites%20Passing-315B50?style=flat-square)
 
 ---
 
-## Project Modules & Key Features
+## 📋 Table of Contents
 
-### 1. Authentication & Security Module
-- Separate login flows for **Customer** (`/login`) and **Admin** (`/admin/login`) supporting Email or generated Account ID (`THC-ADM-0001` / `THC-CUS-XXXX`).
-- Customer self-registration (`/register`), password strength checks, bcrypt hashing, JWT access tokens, Remember Me token lifetimes, rate limiters, single-use SHA-256 Forgot/Reset Password recovery, and centralized CORS origin validation (`backend/src/config/corsConfig.js`).
-
-### 2. Customer Portal Modules (`/customer/*`)
-- **Homepage & Live Catalog** (`/customer/home`, `/customer/products`, `/customer/products/:id`, `/customer/categories`): Category browsing, multi-criteria filtering, sorting, live stock availability, and scheduled discount offers.
-- **Price Comparison** (`/customer/price-comparison`): Side-by-side comparison across listed construction materials.
-- **Advanced Cost Estimator & BOQ** (`/customer/cost-estimator`): Project inputs (type, floors, area, quality tier), configurable material ratios, manual quantity editing, out-of-stock alternative matching, saved BOQs, PDF export, cart transfer, and quotation requests.
-- **AI Construction Assistant & Smart Recommender** (`/customer/ai-assistant`): Context-aware construction Q&A, live catalog price/stock lookups, out-of-stock alternatives, BOQ explanations, indicative budget planner, conversation history, and reply feedback.
-- **Cart, Orders, Delivery Tracking & Invoices** (`/customer/cart`, `/customer/orders`): Server-priced checkout, live timeline tracking, delivery person & dispatch references, cancellation requests, and downloadable/printable PDF invoices.
-- **Quotations, Consultancy, Notifications & Profile** (`/customer/quotations`, `/customer/consultancy`, `/customer/notifications`, `/customer/profile`, `/customer/contact`, `/customer/about`).
-
-### 3. Admin Console Modules (`/admin/*`)
-- **Executive Analytics Dashboard** (`/admin/dashboard`): Live MongoDB KPIs and 6 interactive Recharts analytics visualizations.
-- **Catalog, Inventory & Supply Chain**: Customer control (`/admin/users`), Products with image uploads (`/admin/products`), guarded Category deletion (`/admin/categories`), Price & Offer History (`/admin/pricing`), atomic Stock adjustments (`/admin/stock`), and Supplier management (`/admin/suppliers`).
-- **Operations & Financials**: Order workflow transitions & notes (`/admin/orders`), Fleet & Proof-of-Delivery (`/admin/deliveries`), Payment & Refund verification (`/admin/payments`), Customer Enquiries (`/admin/enquiries`), Quotation PDFs (`/admin/quotations`), BOQ inspection & conversion (`/admin/boqs`), and Consultancy scheduling (`/admin/consultancy`).
-- **Intelligence, Reporting & Governance**: 9 MongoDB report generators with PDF/Excel export (`/admin/reports`), FAQ & AI Assistant config + anonymized analytics (`/admin/chatbot`), Company/Tax/Estimation Settings (`/admin/settings`).
+- [Project Overview](#-project-overview)
+- [Project Objectives](#-project-objectives)
+- [Technologies Used](#-technologies-used)
+- [System Architecture](#-system-architecture)
+- [System Modules](#-system-modules)
+- [Key Features](#-key-features)
+- [Project Folder Structure](#-project-folder-structure)
+- [Installation and Setup](#-installation-and-setup)
+- [Environment Configuration](#-environment-configuration)
+- [API Overview & Testing](#-api-overview--testing)
+- [Screenshots](#-screenshots)
+- [Future Enhancements](#-future-enhancements)
+- [Conclusion](#-conclusion)
 
 ---
 
-## Technologies Used
+## 🌐 Project Overview
 
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | React 18, Vite 6, React Router DOM 6, Tailwind CSS 3 |
-| **UI & Charts** | Lucide React icons, Recharts (code-split) |
-| **Document Export** | `jspdf`, `jspdf-autotable`, `xlsx` (dynamically imported on demand) |
-| **Backend** | Node.js (ESM), Express.js 4, `express-rate-limit`, `multer`, `nodemailer`, `cors` |
-| **Database** | MongoDB + Mongoose 8 ODM |
-| **Security** | JWT (`jsonwebtoken`), `bcryptjs`, SHA-256 single-use reset tokens, NoSQL input sanitization |
+**THULASI AND CO – House Construction Material Management Platform** (configurable organization profile via Admin Settings, currently configured as *Srii Thulasi Trader's*) is a full-stack web platform engineered with the MERN stack to modernize how building materials are sourced, estimated, quoted, stocked, and delivered.
+
+Traditional house construction procurement suffers from fragmented price inquiries, manual quantity guesswork, unverified stock availability, and disconnected billing spreadsheets. This platform unifies buyers and supply-yard operations inside one role-protected system:
+
+- **For Customers (Homeowners, Builders & Civil Contractors):** Browse verified materials across core construction categories with live yard pricing, compare products side by side, generate approximate sq.ft.-based Bill of Quantities (BOQ) cost estimates, request formal quotations, manage a stock-validated shopping cart, track deliveries step by step, download PDF tax invoices, book technical consultancy, and consult an integrated **AI Construction Assistant**.
+- **For Administrators & Material Suppliers:** Operate a centralized command dashboard backed by real-time MongoDB analytics (`6` Recharts visualizations), enforce duplicate-free catalog SKU creation, control pricing and time-limited offers with historical tracking, execute atomic inventory adjustments with audit trails, coordinate suppliers and fleet dispatch (`THC-DEL`), verify payments and refunds safely, inspect customer BOQs, and export operational reports to PDF and Excel.
 
 ---
 
-## System Architecture
+## 🎯 Project Objectives
+
+1. **Simplify Construction Material Purchasing:** Deliver a responsive storefront and authenticated customer catalog with category navigation, price/discount/stock filtering, and stock-clamped cart checkout.
+2. **Manage Inventory, Suppliers & Pricing Accurately:** Maintain normalized SKU records, supplier associations, configurable minimum reorder thresholds (`In Stock` / `Low Stock` / `Out of Stock`), atomic stock movements, and price history logs.
+3. **Provide Construction Cost Estimation & BOQ Generation:** Calculate approximate material quantities (cement, steel, bricks, sand, aggregates, paint, tiles, plumbing, electrical) based on built-up area, floors, quality tier (`Basic` / `Standard` / `Premium`), and live backend catalog prices.
+4. **Automate Quotations, Orders, Deliveries & Billing:** Handle end-to-end BOQ-to-Quotation conversions, validated order workflows, dispatch assignment with delivery reference numbers, single-restock cancellation safeguards, payment verification, and server-validated GST invoices.
+5. **Offer Grounded AI Material Guidance:** Provide conversational Q&A, material recommendations, out-of-stock alternatives, and indicative budget planning backed strictly by real MongoDB catalog records—without fabricating prices or inventory counts.
+
+---
+
+## 🛠️ Technologies Used
+
+### Technology Stack Table
+
+| Layer | Technologies & Libraries (Verified from `package.json`) | Purpose in Platform |
+| :--- | :--- | :--- |
+| **Frontend UI** | `React 18` (`^18.3.1`), `React Router DOM 6` (`^6.28.2`) | Component architecture, protected role routes, lazy-loaded code-split pages |
+| **Build & Styling** | `Vite 6` (`^6.0.11`), `Tailwind CSS 3` (`^3.4.17`), `PostCSS`, `Autoprefixer`, `Lucide React` (`^0.475.0`) | Fast HMR bundling, Rollup vendor chunking, responsive Luxury Charcoal theme & UI icons |
+| **Charts & Exports** | `Recharts` (`^2.15.4`), `jsPDF` (`^4.2.1`), `jsPDF-AutoTable` (`^5.0.9`), `xlsx` (`^0.18.5`) | Interactive admin analytics charts, on-demand PDF invoices/BOQs/quotations & Excel exports |
+| **HTTP Client** | `Axios` (`^1.7.9`) | Centralized `/api` request client, JWT header injection, normalized error handling |
+| **Backend API** | `Node.js` (ESM), `Express.js 4` (`^4.21.2`), `CORS` (`^2.8.5`), `express-rate-limit` (`^8.7.6`) | REST API routing, centralized CORS origin validation, auth/AI brute-force rate limiting |
+| **Security & Upload** | `jsonwebtoken` (`^9.0.2`), `bcryptjs` (`^2.4.3`), `multer` (`^2.5.0`), custom NoSQL sanitizer | Stateless JWT RBAC, bcrypt password hashing, SHA-256 reset tokens, safe local media uploads |
+| **Email & Tooling** | `nodemailer` (`^10.6.6`), `morgan` (`^1.10.0`), `dotenv` (`^16.4.7`), `nodemon` (`^3.1.9`), `concurrently` (`^9.1.2`) | SMTP/dev-mode password recovery emails, logging, env config, parallel local development |
+| **Database** | `MongoDB`, `Mongoose 8` (`^8.9.5`) | Document persistence across `19` schemas and atomic `Counter` ID sequences |
+
+---
+
+## 🏛️ System Architecture
 
 ```text
-┌────────────────────────────┐      HTTP /api + /uploads      ┌─────────────────────────────────┐
-│ React 18 + Vite Frontend   │ ─────────────────────────────▶ │ Express.js REST API (:5000)     │
-│ • Public, Customer & Admin │        (Vite Dev Proxy)        │ • Security Headers & CORS       │
-│ • React.lazy Route Splits  │                                │ • Mongo Operator Sanitizer      │
-│ • Dynamic PDF/XLSX Chunks  │ ◀───────────────────────────── │ • Rate Limiters & JWT RBAC      │
-└────────────────────────────┘        JSON & Media Streams    └────────────────┬────────────────┘
-                                                                               │ Mongoose ODM
-                                                                               ▼
-                                                              ┌─────────────────────────────────┐
-                                                              │ MongoDB (127.0.0.1:27017)       │
-                                                              │ thulasy_construction_db         │
-                                                              │ • 16 Schemas & Atomic Counters  │
-                                                              └─────────────────────────────────┘
+┌─────────────────────────────────────┐       /api & /uploads        ┌──────────────────────────────────────────┐
+│  React 18 + Vite 6 Frontend         │ ───────────────────────────▶ │  Express.js 4 REST Server (:5000)        │
+│  • Public, Customer & Admin Portals │   (Vite Proxy / CORS Origin) │  • Centralized CORS (`corsConfig.js`)      │
+│  • React.lazy Code-Split Routes     │                              │  • Security Headers & Operator Sanitizer   │
+│  • Centralized Axios Client + JWT   │ ◀─────────────────────────── │  • Auth / AI Rate Limiters & JWT RBAC      │
+└─────────────────────────────────────┘     JSON Payloads & Media    └────────────────────┬─────────────────────┘
+                                                                                          │
+                                                     ┌────────────────────────────────────┼────────────────────────────────────┐
+                                                     ▼                                    ▼                                    ▼
+                                      ┌────────────────────────────┐      ┌────────────────────────────┐      ┌────────────────────────────┐
+                                      │  Controllers & Engines     │      │  AI & RecommendationLayer  │      │  MongoDB (Mongoose 8 ODM)  │
+                                      │  • Auth / Customer / Admin │      │  • aiAssistantService.js   │      │  • 19 Collections          │
+                                      │  • estimationEngine.js     │      │  • recommendationEngine.js │      │  • Atomic Stock & Counters │
+                                      │  • invoiceHelper.js        │      │  • Live Catalog + FAQ Mode │      │  • Integrity Audit Utils   │
+                                      └────────────────────────────┘      └────────────────────────────┘      └────────────────────────────┘
 ```
 
 ---
 
-## Folder Structure
+## 🧩 System Modules
+
+| Module | Description & Key Implementation Files |
+| :--- | :--- |
+| **1. Admin Module** | Executive KPI summary and 6 Recharts graphs (`/admin/dashboard`), customer search & status control (`Active` / `Inactive` / `Blocked` without password exposure), 9 downloadable reports, company/tax/estimation settings, enquiries, consultancy management, and diagnostics (`AdminDashboardPage.jsx`, `AdminUsersPage.jsx`, `AdminReportsPage.jsx`, `AdminSettingsPage.jsx`). |
+| **2. Customer Module** | Dedicated customer registration (`THC-CUS-XXXX` auto-ID), portal login (`/login`) with Remember Me, storefront homepage (`/customer/home`), profile & password management, shopping cart (`/customer/cart`), side-by-side price comparison (`/customer/price-comparison`), consultancy booking, contact enquiries, and notification bell (`CustomerDashboardPage.jsx`, `CustomerProfilePage.jsx`, `CustomerCartPage.jsx`). |
+| **3. Product Management** | Full product CRUD (`THC-PRD-XXXX`), local product photo uploads via Multer, duplicate name/SKU guard (`productDuplicateAudit.js`, HTTP `409`), customer multi-filter catalog & related product detail views (`adminProductController.js`, `AdminProductsPage.jsx`, `CustomerProductsPage.jsx`, `CustomerProductDetailPage.jsx`). |
+| **4. Category Management** | Manage 10+ construction categories (`Cement`, `Steel`, `Bricks`, `Sand`, `Aggregates`, `Tiles`, `Paint`, `Plumbing`, `Electrical`, `Roofing`) with image uploads and guarded deletion blocking removal unless products are reassigned (`adminCategoryController.js`, `AdminCategoriesPage.jsx`, `CustomerCategoriesPage.jsx`). |
+| **5. Stock Management** | Real-time stock status computation (`In Stock`, `Low Stock`, `Out of Stock`), manual add/reduce/set adjustments, movement history audit trail (`StockMovement`), and atomic inventory updates tied to order fulfillment and single-restock cancellations (`adminStockController.js`, `AdminStockPage.jsx`). |
+| **6. Supplier Management** | Manage material supplier profiles (`SUP` records), contact addresses, supplied categories, active/inactive statuses, and associate catalog products (`adminSupplierController.js`, `AdminSuppliersPage.jsx`, `Supplier.js`). |
+| **7. Order, Delivery & Payment Management** | Validated status pipeline (`Pending` → `Confirmed` → `Processing` → `Ready for Dispatch` → `Shipped` → `Delivered` / `Cancelled`), fleet assignment & proof-of-delivery tracking (`THC-DEL`), manual/demo payment settlement verification, duplicate-safe refunds, cancellation review, and PDF tax invoice generation (`adminOrderController.js`, `adminPaymentController.js`, `invoiceHelper.js`, `CustomerOrdersPage.jsx`). |
+| **8. Quotation Management** | Customer quotation requests, itemized unit pricing, additional charges, validity dates, status workflow (`Pending`, `Prepared`, `Sent`, `Accepted`, `Rejected`, `Expired`), customer accept/reject responses, and formatted PDF downloads (`adminQuotationController.js`, `AdminQuotationsPage.jsx`, `CustomerQuotationsPage.jsx`). |
+| **9. BOQ and Cost Estimation** | Project parameter inputs, admin-configurable estimation ratios & tax/delivery thresholds, editable quantities, out-of-stock alternative product pairing, historical price snapshot retention on saved BOQs, BOQ-to-Quotation conversion, cart transfer, and PDF BOQ export (`boqController.js`, `estimationEngine.js`, `CustomerCostEstimatorPage.jsx`, `AdminBoqsPage.jsx`). |
+| **10. AI Assistant / Chatbot** | Role-protected customer construction advisor (`/customer/ai-assistant`) with conversation persistence, live catalog search & active discount grounding, smart material recommendations (`recommendationEngine.js`), BOQ explanations, 9-category indicative budget planner, prompt-injection guards, customer feedback (`Helpful` / `Not Helpful`), admin FAQ/settings management, and Catalog/FAQ fallback mode when no LLM API key is set (`aiAssistantController.js`, `aiAssistantService.js`, `adminChatbotController.js`). |
+
+---
+
+## ✨ Key Features
+
+- **Role-Based Security & Recovery:** Separate `/login` and `/admin/login` portals, JWT verification, bcrypt password hashing, role isolation (`403` on unauthorized admin routes), rate limiting on login/reset/AI endpoints, NoSQL injection sanitization, and single-use SHA-256 Forgot/Reset Password flows.
+- **Server-Side Integrity & Atomic Safeguards:** Checkout totals, BOQ calculations, and invoice amounts are always recalculated and verified on the backend; orders prevent overselling, duplicate stock deduction/restoration, and duplicate payment refunds.
+- **Live Pricing & Offer Synchronization:** Price updates, scheduled discounts, and expired offer cleanup in Admin Pricing (`PriceHistory`) automatically reflect in Customer Catalog, Price Comparison, Cart, and newly generated BOQs while preserving historical prices on previously saved BOQs.
+- **Document & Analytics Reporting:** One-click PDF exports (BOQs, Quotations, Invoices, Admin Summary Reports), print views, and `.xlsx` Excel exports loaded dynamically via code splitting.
+- **Consolidated Verification Suite:** Built-in root test runner (`npm test`) executing `7` automated end-to-end suites covering authentication, admin CRUD, customer live sync, BOQ engine, order/payment/delivery/invoice lifecycle, AI assistant isolation, and security/database integrity checks.
+
+---
+
+## 📁 Project Folder Structure
 
 ```text
-main_project_1/
-├── package.json                      # Root scripts (dev, seed, build, health, audit:db, test)
-├── README.md                         # Project overview & quickstart
-├── docs/                             # Comprehensive technical, API, DB & testing documentation
+sample-repository/
+├── .gitignore                          # Excludes node_modules, dist, .env*, backups, logs & cache
+├── package.json                        # Root scripts (dev, seed, build, health, audit:db, test)
+├── package-lock.json
+├── README.md
+├── docs/                               # Project technical documentation
 │   ├── API_DOCUMENTATION.md
 │   ├── DATABASE_DOCUMENTATION.md
 │   ├── PROJECT_SETUP.md
 │   └── TESTING_REPORT.md
-├── tests/                            # Consolidated test runner & end-to-end suites
-│   ├── runAllTests.mjs
+├── tests/                              # Consolidated integration & regression test suite
+│   ├── runAllTests.mjs                 # Executes all Prompt 2–8 suites sequentially
 │   └── suites/
 │       ├── prompt2_auth.mjs
 │       ├── prompt3_admin.mjs
@@ -94,137 +140,200 @@ main_project_1/
 │       ├── prompt7_ai.mjs
 │       └── prompt8_integration.mjs
 ├── backend/
-│   ├── .env.example
+│   ├── .env.example                    # Backend environment template (no credentials committed)
 │   ├── package.json
-│   ├── scripts/healthCheck.mjs
-│   ├── uploads/                      # Uploaded product, category & branding images
+│   ├── package-lock.json
+│   ├── scripts/
+│   │   └── healthCheck.mjs             # Database connectivity & collection health script
+│   ├── uploads/                        # Catalog media assets
+│   │   ├── categories/                 # Category thumbnails (thc-cat-0001.jpg .. 0010.jpg)
+│   │   └── products/                   # Product photography (thc-prd-0001.jpg .. 0012.jpg)
 │   └── src/
-│       ├── app.js, server.js
-│       ├── config/                   # corsConfig.js, db.js, env.js
-│       ├── controllers/              # Route handlers for Auth, Admin, Customer, BOQ, AI, Health
-│       ├── middleware/               # authMiddleware, sanitizeMiddleware, rateLimiter, upload, error
-│       ├── models/                   # 16 Mongoose models
-│       ├── routes/                   # index, authRoutes, customerRoutes, aiRoutes, admin*Routes
-│       ├── services/                 # aiAssistantService.js
-│       └── utils/                    # estimationEngine, recommendationEngine, invoiceHelper, seed*, audit
+│       ├── app.js                      # Express pipeline: CORS, security headers, sanitizer, routes
+│       ├── server.js                   # MongoDB startup, idempotent starter seed & graceful shutdown
+│       ├── config/                     # corsConfig.js, db.js, env.js
+│       ├── controllers/                # 20 route controllers (Auth, Customer, BOQ, AI, Admin CRUD)
+│       ├── middleware/                 # authMiddleware, errorMiddleware, rateLimiter, sanitize, upload
+│       ├── models/                     # 19 Mongoose models (User, Product, Order, BOQ, Payment, etc.)
+│       ├── routes/                     # index, authRoutes, customerRoutes, aiRoutes, admin*Routes
+│       ├── services/                   # aiAssistantService.js
+│       └── utils/                      # estimationEngine, recommendationEngine, invoiceHelper, seeds, audit
 └── frontend/
-    ├── .env.example
+    ├── .env.example                    # Frontend environment template
     ├── index.html
-    ├── vite.config.js                # Dev proxy & Rollup vendor chunk splitting
+    ├── package.json
+    ├── package-lock.json
+    ├── postcss.config.js
+    ├── tailwind.config.js              # Luxury Charcoal palette tokens & responsive typography
+    ├── vite.config.js                  # Dev proxy (/api, /uploads -> :5000) & Rollup chunk splitting
+    ├── public/
+    │   └── images/
+    │       └── hero-materials-banner.jpg
     └── src/
-        ├── App.jsx                   # Code-split routes + ErrorBoundary + 404/403/500 pages
-        ├── components/               # BrandLogo, common UI, ProtectedRoute, ErrorBoundary, sidebars
-        ├── context/                  # AuthContext, CartContext, ToastContext
-        ├── layouts/                  # PublicLayout, CustomerLayout, AdminLayout
-        ├── pages/                    # public/, customer/, admin/ views
-        ├── services/api.js           # Axios JWT client & network-error dispatcher
-        └── utils/exportUtils.js      # Lazy-loaded PDF & Excel exporters + print escaper
+        ├── App.jsx                     # Code-split routes, ErrorBoundary & 404/403/500 pages
+        ├── index.css                   # Centralized CSS variables & base styles
+        ├── main.jsx
+        ├── components/                 # brand/, common/, customer/, navigation/
+        ├── context/                    # AuthContext.jsx, CartContext.jsx, ToastContext.jsx
+        ├── layouts/                    # PublicLayout.jsx, CustomerLayout.jsx, AdminLayout.jsx
+        ├── pages/                      # public/, customer/ (17 pages), admin/ (18 pages)
+        ├── services/
+        │   └── api.js                  # Centralized Axios client, token storage & API wrappers
+        └── utils/
+            └── exportUtils.js          # Dynamic jsPDF / AutoTable / XLSX exporters & print helper
 ```
 
 ---
 
-## Database Overview
+## ⚙️ Installation and Setup
 
-The platform uses MongoDB (`thulasy_construction_db`) with 16 indexed collections: `users`, `categories`, `suppliers`, `products`, `carts`, `orders`, `payments`, `quotations`, `boqs`, `enquiries`, `consultancies`, `notifications`, `pricehistories`, `stockmovements`, `chatbotconversations`, `faqs`, `companysettings`, `counters`, and `platformmetas`. Full field schemas and relationships are documented in [docs/DATABASE_DOCUMENTATION.md](./docs/DATABASE_DOCUMENTATION.md).
+### Prerequisites
+- **Node.js** `v18+` (includes `npm`)
+- **MongoDB Community Server** installed and running locally on `127.0.0.1:27017`
+- **Git**
 
----
-
-## Database Configuration & Setup Instructions (Environment Variables)
-
-1. **Prerequisites**: Node.js `v18+`, npm, and MongoDB Community Server running locally on port `27017`.
-2. **Install All Dependencies** (root, backend, and frontend):
-   ```bash
-   npm run install:all
-   ```
-   Or install separately:
-   ```bash
-   npm install
-   cd backend && npm install
-   cd ../frontend && npm install
-   ```
-3. **Configure Backend Environment Variables (`backend/.env`)**:
-   Copy `backend/.env.example` to `backend/.env` and set your local secrets (never commit `.env` files to Git):
-   ```env
-   PORT=5000
-   NODE_ENV=development
-   MONGODB_URI=mongodb://127.0.0.1:27017/thulasy_construction_db
-   JWT_SECRET=<your_long_random_jwt_secret>
-   JWT_EXPIRES_IN=7d
-   JWT_REMEMBER_EXPIRES_IN=30d
-   PASSWORD_RESET_EXPIRES_MINUTES=30
-   CLIENT_URL=http://localhost:5173
-   FRONTEND_URL=http://localhost:5173
-   CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
-   API_BASE_URL=http://localhost:5000/api
-   # Optional: SMTP_* for password recovery emails; LLM_API_KEY / GEMINI_API_KEY for external LLM
-   ```
-4. **Configure Frontend Environment Variables (`frontend/.env`)**:
-   Copy `frontend/.env.example` to `frontend/.env`:
-   ```env
-   VITE_API_BASE_URL=/api
-   VITE_APP_NAME=Srii Thulasi Trader's
-   ```
-
-See [docs/PROJECT_SETUP.md](./docs/PROJECT_SETUP.md) for detailed VS Code and Windows setup instructions.
-
----
-
-## How to Run the Project Locally & Seed MongoDB
-
-1. Ensure the MongoDB service is active on `127.0.0.1:27017`.
-2. **Seed Demo & Starter Data (Idempotent)**:
-   ```bash
-   npm run seed
-   ```
-   - Provisions starter accounts (`THC-ADM-0001` at `admin@thulasyandco.com`, `THC-CUS-0001` at `customer@thulasyandco.com`), 10 construction material categories, 4 suppliers, 12 products, FAQs, and sample operational records without overwriting existing passwords on repeat runs.
-   - Review `backend/src/utils/seedFoundation.js` locally for initial starter passwords during evaluation, and change passwords via Settings / Profile before any shared deployment.
-3. **Start Backend & Frontend Together (Recommended)**:
-   ```bash
-   npm run dev
-   ```
-   - Frontend: `http://localhost:5173`
-   - Backend API: `http://localhost:5000/api`
-4. **Or Run Separately**:
-   - Backend only: `npm run dev:backend`
-   - Frontend only: `npm run dev:frontend`
-
----
-
-## API Overview
-
-Base URL: `/api` (proxied automatically from Vite `http://localhost:5173/api`).
-
-- `/api/health` & `/api/health/verify` — Server telemetry & MongoDB connectivity
-- `/api/catalog/*` — Live public products, category filtering, offers, company info & contact form
-- `/api/auth/*` — Separate Customer/Admin logins, Customer registration, Forgot/Reset password
-- `/api/customer/*` — Protected Customer profile, cart, checkout, orders, invoices, BOQs, quotations, consultancy, notifications
-- `/api/ai/*` — Protected AI Construction Assistant chat, recommendations, budget estimates, feedback
-- `/api/admin/*` — Protected Admin analytics dashboard, CRUD modules, payments, refunds, deliveries, reports, chatbot/AI settings
-
-Full endpoint tables are documented in [docs/API_DOCUMENTATION.md](./docs/API_DOCUMENTATION.md).
-
----
-
-## Testing & Verification Commands
-
+### Step 1: Clone the Repository
 ```bash
-# Build optimized production frontend bundle
+git clone https://github.com/raghul667/sample-repository.git
+cd sample-repository
+```
+
+### Step 2: Install Dependencies
+Install root, backend, and frontend dependencies in one command:
+```bash
+npm run install:all
+```
+Or install each workspace individually:
+```bash
+npm install
+cd backend && npm install
+cd ../frontend && npm install
+```
+
+### Step 3: Seed Initial Catalog & Starter Accounts
+After creating your environment files (see [Environment Configuration](#-environment-configuration) below), initialize starter categories, suppliers, products, FAQs, and starter accounts:
+```bash
+npm run seed
+```
+> **Note:** Check `backend/src/utils/seedFoundation.js` locally for the starter development email/IDs and rotate starter passwords after initial evaluation before deploying to any shared environment.
+
+### Step 4: Run the Application Locally
+Start both the Express API (`:5000`) and React Vite frontend (`:5173`) concurrently:
+```bash
+npm run dev
+```
+Or launch them in separate terminals:
+```bash
+# Terminal 1 – Backend API (http://localhost:5000)
+npm run dev:backend
+
+# Terminal 2 – Frontend Client (http://localhost:5173)
+npm run dev:frontend
+```
+
+---
+
+## 🔐 Environment Configuration
+
+Create `backend/.env` and `frontend/.env` by copying their `.env.example` templates. **Never commit `.env` files or real credentials to Git.**
+
+### Backend Configuration (`backend/.env`)
+Copy from `backend/.env.example`:
+```env
+PORT=5000
+NODE_ENV=development
+MONGODB_URI=mongodb://127.0.0.1:27017/thulasy_construction_db
+
+# Replace with a strong random secret in local/production setups
+JWT_SECRET=<your_long_random_jwt_secret>
+JWT_EXPIRES_IN=7d
+JWT_REMEMBER_EXPIRES_IN=30d
+PASSWORD_RESET_EXPIRES_MINUTES=30
+
+# Trusted frontend origins (comma-separated for CORS_ORIGIN)
+CLIENT_URL=http://localhost:5173
+FRONTEND_URL=http://localhost:5173
+CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
+API_BASE_URL=http://localhost:5000/api
+
+# Optional SMTP settings (leave blank in development to use built-in dev reset link preview)
+SMTP_HOST=
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM="THULASI AND CO Security" <no-reply@example.com>
+
+# Optional LLM credentials (leave unset to run in grounded Catalog & FAQ Fallback Mode)
+# LLM_API_KEY=<your_llm_api_key>
+# GEMINI_API_KEY=<your_gemini_api_key>
+# OPENAI_API_KEY=<your_openai_api_key>
+```
+
+### Frontend Configuration (`frontend/.env`)
+Copy from `frontend/.env.example`:
+```env
+# Relative /api uses Vite dev proxy to http://127.0.0.1:5000; set full API URL for separate hosting
+VITE_API_BASE_URL=/api
+VITE_APP_NAME=Srii Thulasi Trader's
+```
+
+---
+
+## 🚦 API Overview & Testing
+
+Base route: `/api` (documented in detail inside [docs/API_DOCUMENTATION.md](./docs/API_DOCUMENTATION.md) and [docs/DATABASE_DOCUMENTATION.md](./docs/DATABASE_DOCUMENTATION.md)).
+
+- `/api/health`, `/api/health/verify` — Server & MongoDB connectivity telemetry
+- `/api/auth/*` — Separate Customer & Admin authentication, registration, profile overview, and password reset
+- `/api/catalog/*` — Live products, filters, category counts, public company details, contact enquiries
+- `/api/customer/*` — Cart, checkout, orders, invoices, BOQs, quotations, consultancy, notifications
+- `/api/ai/*` — Conversational AI assistant, smart recommendations, budget planner, feedback
+- `/api/admin/*` — Role-protected admin analytics, catalog, pricing, stock, suppliers, orders, deliveries, payments, reports, chatbot/AI config, and settings
+
+### Verification Commands
+```bash
+# Build frontend production bundle (with route-level code splitting)
 npm run build
 
-# Run MongoDB connectivity & collection integrity health check
+# Verify MongoDB connectivity & collection audit checks
 npm run health
+npm run audit:db
 
-# Run full consolidated integration & regression suite (Prompts 2–8)
+# Run all 7 automated integration & security suites
 npm test
 ```
 
-See [docs/TESTING_REPORT.md](./docs/TESTING_REPORT.md) for verified execution results.
+See [docs/TESTING_REPORT.md](./docs/TESTING_REPORT.md) and [docs/PROJECT_SETUP.md](./docs/PROJECT_SETUP.md) for detailed test summaries and setup guides.
 
 ---
 
-## Known Limitations
+## 📸 Screenshots
 
-1. **Payment Workflow**: When no third-party payment gateway keys are configured, checkout and payment records operate under a clearly labelled **Manual / Demo Settlement Workflow** where only verified admin updates transition payment status to `Successful`.
-2. **AI Assistant Mode**: Without an external LLM API key (`LLM_API_KEY`, `GEMINI_API_KEY`, or `OPENAI_API_KEY`) configured in `backend/.env`, the AI assistant operates in its grounded **Catalog & FAQ Fallback Mode**.
-3. **Cost Estimation Disclaimer**: All BOQ estimates and AI budget breakdowns use configurable material ratios and live catalog prices for indicative budgeting only; they do not replace certified structural engineering drawings.
-4. **Browser Automation Environment**: Automated live Chrome DevTools viewport rendering was unavailable in the test environment due to missing `DevToolsActivePort`; manual visual inspection in Chrome/Edge at mobile and desktop sizes is recommended during final live demo walkthroughs.
+> Application screenshots can be placed in a local `docs/screenshots/` folder and linked cleanly in this table as they are captured during live demo walkthroughs.
+
+| Screen / Module | Target Route | Status |
+| :--- | :--- | :--- |
+| Public Homepage & Categories | `/` | `Pending capture` |
+| Customer Portal & Catalog | `/customer/home`, `/customer/products` | `Pending capture` |
+| BOQ & Cost Estimator + PDF | `/customer/cost-estimator` | `Pending capture` |
+| AI Construction Assistant | `/customer/ai-assistant` | `Pending capture` |
+| Orders, Tracking & Invoice PDF | `/customer/orders` | `Pending capture` |
+| Admin Analytics Dashboard | `/admin/dashboard` | `Pending capture` |
+| Admin Orders, Delivery & Payments | `/admin/orders`, `/admin/deliveries`, `/admin/payments` | `Pending capture` |
+
+---
+
+## 🚀 Future Enhancements
+
+- **Live Payment Gateway Webhooks:** Integrate signature-verified payment gateways (e.g., Razorpay or Stripe) alongside the existing admin-verified manual settlement workflow.
+- **Automated SMS / WhatsApp Notifications:** Trigger instant order dispatch, quotation approval, and low-stock alerts via messaging webhooks.
+- **Real-Time Fleet GPS Tracking:** Extend delivery records (`THC-DEL`) with live vehicle location milestones and WebSocket customer timeline updates.
+- **GST E-Invoicing & Multi-Warehouse Transfers:** Support GST portal e-Way Bill export and stock transfers across multiple regional supply yards.
+- **CAD / Structural Drawing BOQ Import:** Allow builders to upload project quantity sheets for automatic SKU mapping against live yard inventory.
+
+---
+
+## 🏁 Conclusion
+
+**THULASI AND CO – House Construction Material Management Platform** demonstrates a complete, security-hardened MERN architecture unifying customer self-service, transparent BOQ budgeting, AI-assisted material discovery, and warehouse operations in one maintainable platform. Designed with strict server-side pricing validation, atomic stock control, role-based JWT governance, and automated end-to-end test coverage, the codebase provides a dependable foundation for both academic evaluation and production-scale construction supply workflows.
