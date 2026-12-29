@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #F1EEE7;
+  --bg-sidebar: #263238;
+  --bg-header: #F8F6F1;
+  --bg-secondary: #EAE6DD;
+  --bg-card: #FFFFFF;
+  --text-main: #263238;
+  --text-secondary: #737373;
+  --border-warm: #DED9CE;
+  --accent-bronze: #B58A4A;
+  --accent-bronze-hover: #9F773D;
+  --status-success: #315B50;
+  --status-warning: #C49A45;
+  --status-error: #C65353;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+  }
+}
+
+@layer utilities {
+  .bg-blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(181, 138, 74, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(181, 138, 74, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-blueprint-light {
+    background-image:
+      linear-gradient(to right, rgba(38, 50, 56, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(38, 50, 56, 0.04) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .brand-wordmark {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    letter-spacing: 0.06em;
+  }
+}

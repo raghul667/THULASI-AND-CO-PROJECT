@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Production build outputs
+dist/
+build/
+**/dist/
+frontend/dist/
+frontend/build/
+
+# Environment variables & sensitive local configuration
+.env
+.env.*
+*.env.local
+backend/.env
+frontend/.env
+!.env.example
+!**/.env.example
+
+# Database backups & key/credential artifacts
+backend/backups/
+*.pem
+*.key
+
+# Temporary test upload artifacts (preserve real catalog media)
+backend/uploads/**/test-*
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporary, cache & coverage files
+.vite/
+frontend/.vite/
+.cache/
+*.tmp
+*.temp
+coverage/
+.eslintcache
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
